@@ -1,0 +1,60 @@
+{
+  "index_id": "FI00.WLT.KSS",
+  "index_name_ko": "FnGuide AI반도체TOP2플러스 지수",
+  "index_name_en": "FnGuide AI Semiconductor TOP2 Plus Index",
+  "etf": { "code": "0167A0", "name": "SOL AI반도체TOP2플러스", "issuer": "신한자산운용" },
+  "methodology_version": "v1.2",
+  "methodology_date": "2026-01-02",
+  "effective_from": "2026-01-02",
+  "return_type": "PR",
+  "return_type_source": "fnindex (PDF에 PR/TR 라벨 미인쇄)",
+  "fnindex": { "type_segment": "C", "url": "https://www.fnindex.co.kr/overview/detail/C/FI00.WLT.KSS" },
+  "base": { "date": "2021-05-17", "value": 1000 },
+  "provenance": { "pdf": "verification/methodology_pdfs/ai_semi_top2plus_sol_v1.2.pdf", "sha256": "57c7d80a085dbda0c849eeb8cbbde43a53436f669c8c8e2f88c769f6c0d2cc96", "extracted_text": "verification/extracted_text/ai_semi_top2plus_sol_v1.2.txt" },
+  "universe": {
+    "market": ["KOSPI", "KOSDAQ"],
+    "security_type": "common",
+    "sector": { "classification": "FICS_industry_group", "names": ["하드웨어", "소재", "반도체", "디스플레이"], "alt": "FICS Industry 복합산업" },
+    "filters": { "min_market_cap_krw": 200000000000, "min_adtv_60d_krw": 2000000000, "min_float_ratio": 0.10 },
+    "exclude": ["관리종목", "투자주의환기", "상장폐지확정", "선박투자회사", "인프라투자회사", "해외주", "REITs", "ETF", "ETN", "SPAC"]
+  },
+  "selection": {
+    "count": 10, "min": 10, "max": 10,
+    "method": "top2_plus_momentum_universe",
+    "top2": { "definition": "dynamic_top2_by_sector_marketcap", "note": "반도체 섹터 시총 상위 2종목 (삼성전자·SK하이닉스는 '작성일 기준' 예시 — 고정 아님)" },
+    "remaining8": "모멘텀 합산스코어(매출모멘텀 Z + 주가모멘텀 Z) 상위4 + 시총 상위4, 버퍼룰",
+    "reproducible": false,
+    "reproducible_reason": "매출/주가 모멘텀은 재현 가능하나, 그 이전 단계 테마 키워드 스코어·유니버스가 필요 → 정확 재현 불가"
+  },
+  "weighting": {
+    "method": "top2_fixed_plus_floatmcap_capped",
+    "top_n": 2, "top_n_weight_each": 0.25, "top_n_basis": "dynamic_top2_by_sector_marketcap",
+    "remaining_method": "float_marketcap_capped",
+    "notes": "TOP2 각 25% 고정 + 나머지 8 유동시총 가중, 개별 15% 실링"
+  },
+  "ceilings": { "regular": 0.15, "regular_scope": "non_top2", "top2_fixed": 0.25, "adhoc": 0.25 },
+  "schedule": {
+    "selection": { "months": [3, 6, 9, 12], "day": "month_end" },
+    "regular_rebalance": { "months": [1, 4, 7, 10], "anchor": "option_expiry", "offset_business_days": 2, "weight_ref_date": "D_minus_1_close" },
+    "calendar_status": "OK",
+    "calendar_note": "선정 3·6·9·12월말 / 정기변경 1·4·7·10월 옵션만기 D+2 / 비중확정 D-1 종가 (3월선정→4월반영)"
+  },
+  "adhoc_trigger": {
+    "threshold": 0.30,
+    "scope": "daily",
+    "observation": { "window_business_days": 3, "anchor": "T-2..T", "consecutive": true, "basis": "close" },
+    "gates": [{ "id": "g1", "basis": "3bday_consecutive_close", "threshold": 0.30 }],
+    "committee_discretion": false,
+    "adhoc_ceiling": 0.25,
+    "weight_ref_date": "T_close",
+    "apply_offset_business_days": 3, "apply_offset_anchor": "T+3",
+    "constituent_change": false,
+    "notes": "종가 3영업일 연속(T-2,T-1,T) 30% 초과 → 25% 조정, 비중확정 T 종가, T+3. 월말 한정 아님 → 매일 연속일 관리"
+  },
+  "trigger_weight_basis": "index_weight",
+  "reproducibility": { "selection_reproducible": false, "reason": "테마 키워드 스코어/모멘텀 유니버스 외부 재현 불가 → 차기 선정은 후보 추리기까지만" },
+  "confirmation_required": [
+    { "id": "CR-1", "field": "basket_reconcile", "note": "실제 KRX 바스켓 4종목 15-27% 밴드 vs 방법론 정합성 — 공식 지수 현재비중②으로 reconcile 필요" },
+    { "id": "CR-2", "field": "return_type", "note": "PR/TR 시리즈 운용사 상품설명서 최종 핀고정 권장" }
+  ]
+}

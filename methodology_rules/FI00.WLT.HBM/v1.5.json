@@ -1,0 +1,62 @@
+{
+  "index_id": "FI00.WLT.HBM",
+  "index_name_ko": "FnGuide AI 반도체 TOP3+ 지수",
+  "index_name_en": "FnGuide AI Semiconductor TOP3+ Index",
+  "etf": { "code": "469150", "name": "ACE AI반도체TOP3+", "issuer": "한국투자신탁운용" },
+  "methodology_version": "v1.5",
+  "methodology_date": "2023-09-20",
+  "effective_from": "2023-09-20",
+  "return_type": "PR",
+  "return_type_source": "PDF 명시 (Price Return Index)",
+  "fnindex": { "type_segment": "I", "url": "https://www.fnindex.co.kr/overview/detail/I/FI00.WLT.HBM", "note": "코드 확정: HBM=AI반도체 TOP3+. HBI=K-방위산업(무관)." },
+  "base": { "date": "2018-03-12", "value": 1000 },
+  "provenance": { "pdf": "verification/methodology_pdfs/ai_semi_top3plus_ace_v1.5.pdf", "sha256": "466c302826eef2a3e0f92b81ad26848368b2f87a0b9d363a2505eef955df1358", "extracted_text": "verification/extracted_text/ai_semi_top3plus_ace_v1.5.txt" },
+  "etf_history": { "renamed": "2026-02-25", "from": "ACE AI반도체포커스", "to": "ACE AI반도체TOP3+", "index_unchanged": true },
+  "universe": {
+    "market": ["KOSPI", "KOSDAQ"],
+    "security_type": "common",
+    "sector": { "classification": "FICS_subindustry", "codes": ["45.30.10", "45.20.30"], "names": ["반도체 및 관련장비", "전자 장비 및 기기"], "note": "유니버스 2개 업종. TOP3 실링 모집단은 45.30.10 단독." },
+    "filters": { "min_float_market_cap_krw": 100000000000, "min_adtv_60d_krw": 2000000000, "min_float_ratio": 0.10, "min_listing_months": 3, "listing_exception_mktcap_rank": 50, "extra": "상장협 최근분기 반도체 매출 존재 + AI반도체 키워드" },
+    "exclude": ["관리종목", "투자주의환기", "상장폐지확정", "선박투자회사", "인프라투자회사", "해외주", "REITs", "ETF", "ETN", "SPAC", "지주회사"]
+  },
+  "selection": {
+    "count": 20, "min": 20, "max": 20,
+    "method": "financial_score_top",
+    "financial_score": "3개월 평균 시가총액 비중*0.5 + 3개월 평균 거래대금 비중*0.5",
+    "reproducible": false,
+    "reproducible_reason": "상장협 매출 키워드 통과 여부 + 공식 재무 스코어 순위 정확 재현 어려움"
+  },
+  "weighting": {
+    "method": "top3_fixed_plus_equalweight",
+    "top_n": 3, "top_n_weight_each": 0.25, "top_n_sum": 0.75,
+    "top_n_universe_restrict": "45.30.10",
+    "top_n_basis": "financial_score",
+    "remaining_method": "equal_weight", "remaining_residual": 0.25,
+    "notes": "45.30.10 종목 중 재무스코어 상위3 각 25%(합 75%) + 나머지 17종목 잔여 25% 동일가중"
+  },
+  "ceilings": { "regular": 0.25, "adhoc": 0.25 },
+  "schedule": {
+    "selection": { "months": [3, 6, 9, 12], "day": "month_end" },
+    "regular_rebalance": { "months": [3, 6, 9, 12], "anchor": "option_expiry", "offset_business_days": 2, "weight_ref_date": "D_close" },
+    "calendar_status": "CONFIRMATION_REQUIRED",
+    "calendar_note": "선정(분기말 마지막 영업일)과 적용(만기 D+2)이 동일 분기로 기재되나 만기일<월말이라 동일월 매칭 불가 → '직전 분기말 선정→당 분기 만기 적용' 매칭을 운용사/FnGuide에 1회 확인 (CR-3)"
+  },
+  "adhoc_trigger": {
+    "threshold": 0.30,
+    "scope": "monthly",
+    "observation": { "window_business_days": 5, "anchor": "D-4..D", "consecutive": true, "basis": "close" },
+    "gates": [{ "id": "g1", "basis": "month_end_5bday_consecutive_close", "threshold": 0.30 }],
+    "committee_discretion": false,
+    "committee_discretion_note": "기본 규칙 기반. 단 수시·정기 일정 중복 시 지수위원회 검토로 수시를 정기에 포함 가능.",
+    "adhoc_ceiling": 0.25,
+    "weight_ref_date": "month_end_D_close",
+    "apply_offset_business_days": 2, "apply_offset_anchor": "D+2",
+    "constituent_change": false,
+    "notes": "매월 마지막 영업일 D-4~D 5영업일 연속 30% 초과 → 25% 조정, 비중확정 D 종가, D+2 적용"
+  },
+  "trigger_weight_basis": "index_weight",
+  "reproducibility": { "selection_reproducible": false, "reason": "상장협 매출 키워드 + 공식 재무 스코어 외부 재현 어려움" },
+  "confirmation_required": [
+    { "id": "CR-3", "field": "calendar", "note": "선정↔적용 분기 매칭 1회 운영 확인. 확인 전 calendar_status=CONFIRMATION_REQUIRED 유지" }
+  ]
+}

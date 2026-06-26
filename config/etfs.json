@@ -1,0 +1,95 @@
+{
+  "_comment": "ETF↔index master. PRIMARY KEY is index_id (FI00.WLT.*). All codes are STRINGS (0167A0 has alpha + leading zero — never numeric-cast). Confirmed in Phase 0 (verification/findings.md), fnindex 기준일 2026-06-25.",
+  "schema_version": "1.0",
+  "etfs": [
+    {
+      "etf_code": "396500",
+      "etf_name": "TIGER 반도체TOP10",
+      "issuer": "미래에셋자산운용",
+      "isin": "KR7396500001",
+      "index_id": "FI00.WLT.MSE",
+      "index_name_ko": "FnGuide 반도체 TOP10 지수",
+      "methodology_version": "v1.1",
+      "rules_file": "methodology_rules/FI00.WLT.MSE/v1.1.json",
+      "backfill_from": "2026-01-01",
+      "mapping_status": "CONFIRMED"
+    },
+    {
+      "etf_code": "0167A0",
+      "etf_name": "SOL AI반도체TOP2플러스",
+      "issuer": "신한자산운용",
+      "isin": "KR70167A0001",
+      "index_id": "FI00.WLT.KSS",
+      "index_name_ko": "FnGuide AI반도체TOP2플러스 지수",
+      "methodology_version": "v1.2",
+      "rules_file": "methodology_rules/FI00.WLT.KSS/v1.2.json",
+      "backfill_from": "2026-01-01",
+      "mapping_status": "CONFIRMED",
+      "notes": "이름이 KODEX(NMS)와 유사하나 완전히 다른 지수. 지수ID로만 식별."
+    },
+    {
+      "etf_code": "395270",
+      "etf_name": "HANARO Fn K-반도체",
+      "issuer": "NH아문디자산운용",
+      "isin": "KR7395270002",
+      "index_id": "FI00.WLT.NHS",
+      "index_name_ko": "FnGuide K-반도체 지수",
+      "methodology_version": "v1.0",
+      "rules_file": "methodology_rules/FI00.WLT.NHS/v1.0.json",
+      "backfill_from": "2026-01-01",
+      "mapping_status": "CONFIRMED"
+    },
+    {
+      "etf_code": "395160",
+      "etf_name": "KODEX AI반도체TOP2플러스",
+      "issuer": "삼성자산운용",
+      "isin": "KR7395160005",
+      "index_id": "FI00.WLT.NMS",
+      "index_name_ko": "FnGuide AI반도체 TOP2+ 지수",
+      "methodology_version": "v2.5",
+      "rules_file": "methodology_rules/FI00.WLT.NMS/v2.5.json",
+      "backfill_from": null,
+      "forward_only_from": "2026-06-26",
+      "mapping_status": "CONFIRMED",
+      "notes": "2026-05-13 지수 개편(구 'FnGuide AI반도체 지수'→TOP2+). 사용자 결정: 과거 백필 제외, 최신 전진추적만(구 방법론 불필요)."
+    },
+    {
+      "etf_code": "469150",
+      "etf_name": "ACE AI반도체TOP3+",
+      "issuer": "한국투자신탁운용",
+      "isin": "KR7469150007",
+      "index_id": "FI00.WLT.HBM",
+      "index_name_ko": "FnGuide AI 반도체 TOP3+ 지수",
+      "methodology_version": "v1.5",
+      "rules_file": "methodology_rules/FI00.WLT.HBM/v1.5.json",
+      "backfill_from": "2026-01-01",
+      "mapping_status": "CONFIRMED",
+      "notes": "지수코드 FI00.WLT.HBM 확정(fnindex+구성종목 대조). HBI(K-방위산업)와 혼동 주의. ETF 2026-02-25 'AI반도체포커스'→'AI반도체TOP3+' 개명(지수 동일)."
+    },
+    {
+      "etf_code": "455850",
+      "etf_name": "SOL AI반도체소부장",
+      "issuer": "신한자산운용",
+      "isin": "KR7455850008",
+      "index_id": "FI00.WLT.SSC",
+      "index_name_ko": "FnGuide AI 반도체 소부장 지수",
+      "methodology_version": "v1.3",
+      "rules_file": "methodology_rules/FI00.WLT.SSC/v1.3.json",
+      "backfill_from": "2026-01-01",
+      "mapping_status": "CONFIRMED"
+    }
+  ],
+  "excluded_etfs": [
+    {
+      "etf_code": "488080",
+      "etf_name": "TIGER 반도체TOP10레버리지",
+      "reason": "레버리지(2x) 상품 — 선물·타ETF 편입, 별도 지수 구조. 본 모니터 범위 외. KRX 바스켓 CSV에 함께 나타날 수 있으니 수집 시 제외."
+    }
+  ],
+  "cash_codes": ["KRD010010001", "010010", "CASH00000001"],
+  "freshness_thresholds_days": {
+    "krx_basket": 4,
+    "bloomberg_index": 3,
+    "methodology_check": 8
+  }
+}

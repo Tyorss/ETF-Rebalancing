@@ -1,0 +1,63 @@
+{
+  "index_id": "FI00.WLT.NHS",
+  "index_name_ko": "FnGuide K-반도체 지수",
+  "index_name_en": "FnGuide K-Semiconductor Index",
+  "etf": { "code": "395270", "name": "HANARO Fn K-반도체", "issuer": "NH아문디자산운용" },
+  "methodology_version": "v1.0",
+  "methodology_date": "2021-02-25",
+  "effective_from": "2021-02-25",
+  "return_type": "PR",
+  "return_type_source": "fnindex (PDF에 PR/TR 라벨 미인쇄)",
+  "fnindex": { "type_segment": "C", "url": "https://www.fnindex.co.kr/overview/detail/C/FI00.WLT.NHS" },
+  "base": { "date": "2015-12-16", "value": 1000 },
+  "provenance": { "pdf": "verification/methodology_pdfs/k_semiconductor_v1.0.pdf", "sha256": "67956d990cb81624e20b41194a027699bbfb72e16f4d4446b920af04a2bc3e44", "extracted_text": "verification/extracted_text/k_semiconductor_v1.0.txt" },
+  "universe": {
+    "market": ["KOSPI", "KOSDAQ"],
+    "security_type": "common",
+    "sector": { "classification": "FICS_midcategory", "names": ["반도체"], "alt": "상장협 최근 2년 반도체 매출비중 합 10%↑" },
+    "filters": { "min_market_cap_krw": 100000000000, "min_adtv_60d_krw": 1000000000, "min_adtv_60d_krw_incumbent": 500000000, "min_float_ratio": 0.10, "min_listing_months": 3, "listing_exception_mktcap_rank": 200, "exclude_2y_consecutive_net_loss": true },
+    "buffer_rule": "직전 구성종목 유동시총 21~24위 우선 편입",
+    "exclude": ["관리종목", "투자주의환기", "상장폐지확정", "선박투자회사", "인프라투자회사", "해외주", "REITs", "ETF", "ETN", "SPAC"]
+  },
+  "selection": {
+    "count": 20, "min": 10, "max": 20,
+    "method": "float_marketcap_top",
+    "metric": "유동시가총액 상위 20 (미달 시 FICS 하드웨어로 충원)",
+    "reproducible": false,
+    "reproducible_reason": "상장협 매출비중 데이터 필요"
+  },
+  "weighting": {
+    "method": "float_marketcap_capped",
+    "notes": "유동시총 가중, 정기변경 시 25% 실링"
+  },
+  "ceilings": { "regular": 0.25, "adhoc": 0.25 },
+  "schedule": {
+    "selection": { "months": [5, 11], "day": "month_end" },
+    "regular_rebalance": { "months": [6, 12], "anchor": "option_expiry", "offset_business_days": [4, 5], "weight_ref_date": "D_plus_2_close" },
+    "calendar_status": "OK",
+    "calendar_note": "선정 5·11월말 / 정기변경 6·12월 선물옵션 만기 D+4·D+5 / 정기 비중확정 D+2 종가"
+  },
+  "adhoc_trigger": {
+    "threshold": 0.30,
+    "scope": "monthly_excl_rebalance_months",
+    "excluded_months": [6, 12],
+    "gates": [
+      { "id": "gate_prev_monthend", "basis": "previous_month_end_close", "threshold": 0.30, "desc": "전월 마지막 영업일 종가 30% 초과 종목 존재" },
+      { "id": "gate_expiry", "basis": "option_expiry_D_close", "threshold": 0.30, "desc": "해당월 선물옵션 만기일 D 종가 30% 초과 종목 존재" }
+    ],
+    "gate_logic": "AND",
+    "observation": { "consecutive": false, "basis": "two_gate_close" },
+    "committee_discretion": false,
+    "adhoc_ceiling": 0.25,
+    "adhoc_ceiling_iterative": true,
+    "weight_ref_date": "option_expiry_D_close",
+    "apply_offset_business_days": 2, "apply_offset_anchor": "D+2",
+    "constituent_change": false,
+    "notes": "2중 게이트: (전월말 30% AND 만기일 D 30%) 둘 다 충족 시 → 만기일 D 종가 기준 30% 초과종목 25% 제한(반복 실링), D+2 적용. 정기변경월(6·12) 제외. 수시 비중확정=만기일 D 종가(정기 D+2와 다름)"
+  },
+  "trigger_weight_basis": "index_weight",
+  "reproducibility": { "selection_reproducible": false, "reason": "상장협 반도체 매출비중·2년 적자 필터 데이터 필요" },
+  "confirmation_required": [
+    { "id": "CR-2", "field": "return_type", "note": "PR/TR 시리즈 운용사 상품설명서 최종 핀고정 권장" }
+  ]
+}

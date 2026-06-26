@@ -1,0 +1,62 @@
+{
+  "index_id": "FI00.WLT.NMS",
+  "index_name_ko": "FnGuide AI반도체 TOP2+ 지수",
+  "index_name_en": "FnGuide AI Semiconductor TOP2+ Index",
+  "etf": { "code": "395160", "name": "KODEX AI반도체TOP2플러스", "issuer": "삼성자산운용" },
+  "methodology_version": "v2.5",
+  "methodology_date": "2026-04-06",
+  "effective_from": "2026-05-13",
+  "effective_from_note": "2026-05-13 지수 개편 — 구 'FnGuide AI반도체 지수'에서 TOP2+로 변경(시총 6,000억→1조, 제한없음→최대15). 외부 공지(삼성자산운용 no=75073)로 확정. 이 분기점 이전 재구성은 구 방법론 필요 — 사용자 결정으로 과거 백필 제외(전진추적만).",
+  "return_type": "PR",
+  "return_type_source": "fnindex (PDF에 PR/TR 라벨 미인쇄)",
+  "fnindex": { "type_segment": "C", "url": "https://www.fnindex.co.kr/overview/detail/C/FI00.WLT.NMS" },
+  "base": { "date": "2015-06-15", "value": 1000 },
+  "provenance": { "pdf": "verification/methodology_pdfs/ai_semi_top2_kodex_v2.5.pdf", "sha256": "2dc046e4ab510c2969d6a3e13f2d8583b7ed46d6c45333cf88d44db7fb553ba4", "extracted_text": "verification/extracted_text/ai_semi_top2_kodex_v2.5.txt" },
+  "universe": {
+    "market": ["KOSPI", "KOSDAQ"],
+    "security_type": "common",
+    "sector": { "classification": "FICS_subcategory", "names": ["휴대폰 및 관련부품", "전자 장비 및 기기", "반도체 및 관련장비", "디스플레이 관련부품", "석유 및 가스", "화학"] },
+    "filters": { "min_market_cap_krw": 1000000000000, "min_adtv_60d_krw": 1500000000, "min_float_ratio": 0.10, "keyword_model": "TF-IDF(리포트+공시) 코사인 유사도", "exclude_overlap_with_samsung_report": ">=2" },
+    "exclude": ["관리종목", "투자주의환기", "상장폐지확정", "선박투자회사", "인프라투자회사", "해외주", "REITs", "ETF", "ETN", "SPAC"]
+  },
+  "selection": {
+    "count": null, "min": 10, "max": 15,
+    "method": "keyword_score_plus_marketcap",
+    "metric": "키워드 연관도 0.2 기준 + 시총; 리포트DB 30% + 공시DB 70%",
+    "reproducible": false,
+    "reproducible_reason": "리포트·공시 TF-IDF 키워드 스코어 외부 재현 불가"
+  },
+  "weighting": {
+    "method": "top2_fixed_plus_capped_redistribution",
+    "top_n": 2, "top_n_weight_each": 0.25, "top_n_basis": "dynamic_top2_by_marketcap",
+    "remaining_method": "capped_iterative_redistribution",
+    "notes": "정기변경 시 시총 상위 2종목 각 25% + 나머지 25% 실링 반복 재배분 (TOP2는 동적 시총상위2 — 종목명 고정 아님)"
+  },
+  "ceilings": { "regular": 0.25, "adhoc": 0.27 },
+  "schedule": {
+    "selection": { "months": [5, 11], "day": "month_end" },
+    "regular_rebalance": { "months": [6, 12], "anchor": "option_expiry", "offset_business_days": 2, "weight_ref_date": "D_close" },
+    "calendar_status": "OK",
+    "calendar_note": "선정 5·11월말 / 정기변경 6·12월 만기 D+2 / 비중확정 D 종가"
+  },
+  "adhoc_trigger": {
+    "threshold": 0.30,
+    "scope": "monthly_excl_selection_months",
+    "excluded_months": [5, 11],
+    "observation": { "window_business_days": 1, "anchor": "month_end_close", "consecutive": false },
+    "gates": [{ "id": "g1", "basis": "month_end_close", "threshold": 0.30 }],
+    "committee_discretion": true,
+    "committee_discretion_note": "'수시변경을 수행할 수 있습니다' — 정량조건 충족 ≠ 자동 시행. 운용상 중대사유 시 지수위원회 검토.",
+    "adhoc_ceiling": 0.27,
+    "weight_ref_date": "month_end_T_close",
+    "apply_offset_business_days": 3, "apply_offset_anchor": "T+3",
+    "constituent_change": false,
+    "notes": "5·11월 제외 매월 말 종가 30% 초과 → T+3 전 종목 27% 이하 '수행할 수 있음'(위원회 재량)"
+  },
+  "min_constituent_event_rule": { "trigger": "구성종목 10종목 미만", "action": "직전개편 차순위 편입", "apply_offset_business_days": 2, "apply_offset_anchor": "D+2" },
+  "trigger_weight_basis": "index_weight",
+  "reproducibility": { "selection_reproducible": false, "reason": "TF-IDF 키워드 스코어 외부 재현 불가" },
+  "confirmation_required": [
+    { "id": "CR-2", "field": "return_type", "note": "PR/TR 시리즈 운용사 상품설명서 최종 핀고정 권장" }
+  ]
+}

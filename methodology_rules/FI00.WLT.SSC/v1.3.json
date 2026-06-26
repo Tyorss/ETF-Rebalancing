@@ -1,0 +1,59 @@
+{
+  "index_id": "FI00.WLT.SSC",
+  "index_name_ko": "FnGuide AI 반도체 소부장 지수",
+  "index_name_en": "FnGuide AI Semiconductor Material & Equipment Index",
+  "etf": { "code": "455850", "name": "SOL AI반도체소부장", "issuer": "신한자산운용" },
+  "methodology_version": "v1.3",
+  "methodology_date": "2024-02-13",
+  "effective_from": "2024-02-13",
+  "return_type": "PR",
+  "return_type_source": "fnindex (PDF에 PR/TR 라벨 미인쇄)",
+  "fnindex": { "type_segment": "C", "url": "https://www.fnindex.co.kr/overview/detail/C/FI00.WLT.SSC" },
+  "base": { "date": null, "value": 1000 },
+  "provenance": { "pdf": "verification/methodology_pdfs/ai_semi_materials_sol_v1.3.pdf", "sha256": "9fe7197e9742b68faada89d66f84bb6784dc9bf22f0cf28fa34a21c252d76556", "extracted_text": "verification/extracted_text/ai_semi_materials_sol_v1.3.txt" },
+  "universe": {
+    "market": ["KOSPI", "KOSDAQ"],
+    "security_type": "common",
+    "sector": { "classification": "FICS_industry_group", "names": ["하드웨어", "소재", "반도체", "디스플레이"] },
+    "filters": { "min_market_cap_krw": 100000000000, "min_adtv_60d_krw": 1000000000, "min_float_ratio": 0.10, "min_listing_months": 3, "listing_exception_mktcap_rank": 50, "keyword_model": "TF-IDF 키워드 유사도(과거 1년 리포트+공시)" },
+    "exclude_soja": { "rule": "한국반도체산업협회 회원사 중 소자업체 제외", "definition": "소자업체 = 반도체 제조시설 보유기업 (출처: 한국반도체산업협회)", "effect": "결과적으로 삼성전자·SK하이닉스 미보유 (PDF 직접 거명 없음)" },
+    "exclude": ["관리종목", "투자주의환기", "상장폐지확정", "선박투자회사", "인프라투자회사", "해외주", "REITs", "ETF", "ETN", "SPAC"]
+  },
+  "selection": {
+    "count": 20, "min": 20, "max": 20,
+    "method": "keyword_top50_then_marketcap_top20",
+    "metric": "키워드 유사도 상위 50(소자업체 제외) → 시총 상위 20",
+    "reproducible": false,
+    "reproducible_reason": "1년치 리포트·공시 TF-IDF 키워드 스코어 + 소자업체 제외 명단 외부 재현 불가"
+  },
+  "weighting": {
+    "method": "float_marketcap_capped",
+    "notes": "유동시총 가중, 정기변경 시 20% 실링"
+  },
+  "ceilings": { "regular": 0.20, "adhoc": 0.25 },
+  "schedule": {
+    "selection": { "months": [5, 11], "day": "month_end" },
+    "regular_rebalance": { "months": [6, 12], "anchor": "option_expiry", "offset_business_days": 2, "weight_ref_date": "D_minus_1_close" },
+    "calendar_status": "OK",
+    "calendar_note": "선정 5·11월말 / 정기변경 6·12월 선물옵션 만기 D+2 / 정기 비중확정 D-1 종가"
+  },
+  "adhoc_trigger": {
+    "threshold": 0.30,
+    "scope": "monthly",
+    "observation": { "window_business_days": 1, "anchor": "month_end_close", "consecutive": false },
+    "gates": [{ "id": "g1", "basis": "month_end_close", "threshold": 0.30 }],
+    "committee_discretion": true,
+    "committee_discretion_note": "월말 D 종가 30% 초과 + 운용상 중대사유/투자자보호 → 지수위원회 검토 후 25% 조정. 정량조건 충족 ≠ 자동 시행.",
+    "adhoc_ceiling": 0.25,
+    "weight_ref_date": "month_end_D_close",
+    "apply_offset_business_days": 3, "apply_offset_anchor": "D+3",
+    "constituent_change": false,
+    "notes": "월말 마지막 영업일 D 종가 30% 초과 + 위원회 검토 → 25% 조정, 비중확정 D 종가, D+3 적용"
+  },
+  "trigger_weight_basis": "index_weight",
+  "reproducibility": { "selection_reproducible": false, "reason": "TF-IDF 키워드 + 소자업체 제외 명단 외부 재현 불가" },
+  "confirmation_required": [
+    { "id": "CR-2", "field": "return_type", "note": "PR/TR 시리즈 운용사 상품설명서 최종 핀고정 권장" },
+    { "id": "base_date", "field": "base.date", "note": "PDF에서 기준일자 미확정 — fnindex/운용사 확인 필요" }
+  ]
+}

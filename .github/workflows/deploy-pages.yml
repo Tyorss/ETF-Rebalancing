@@ -1,0 +1,35 @@
+name: Deploy dashboard to GitHub Pages
+
+# web/ (정적 대시보드 + published dashboard.json) 을 GitHub Pages 로 배포.
+# 데이터 수집(KRX/Bloomberg)은 여기서 하지 않는다(한국 호스트 cron 에서 수행 후 web/data/dashboard.json 커밋).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: deployment
+        uses: actions/deploy-pages@v4

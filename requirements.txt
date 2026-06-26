@@ -1,0 +1,14 @@
+# ETL / data plane (Python 3.10+)
+pykrx>=1.0.45          # KRX ETF PDF (구성종목·비중) + 시세 — primary KRX adapter
+pandas>=2.0           # data wrangling
+requests>=2.31        # KRX OTP/POST fallback adapter
+python-dateutil>=2.8  # business-day / calendar math
+
+# Test
+pytest>=8.0
+
+# Notes:
+# - No web framework needed: the dashboard is a static site that reads web/data/dashboard.json.
+# - Bloomberg blpapi is intentionally NOT listed: the Bloomberg plane is manual CSV ingest,
+#   and blpapi only runs on a machine with the Terminal. Keep it out of the shared repo.
+# - Standard library only for: sqlite3, hashlib, json, csv, datetime.

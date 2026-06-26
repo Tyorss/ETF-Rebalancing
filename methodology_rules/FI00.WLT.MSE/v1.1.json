@@ -1,0 +1,59 @@
+{
+  "index_id": "FI00.WLT.MSE",
+  "index_name_ko": "FnGuide 반도체 TOP10 지수",
+  "index_name_en": "FnGuide Semiconductor TOP10 Index",
+  "etf": { "code": "396500", "name": "TIGER 반도체TOP10", "issuer": "미래에셋자산운용" },
+  "methodology_version": "v1.1",
+  "methodology_date": "2021-06-01",
+  "effective_from": "2021-06-01",
+  "return_type": "PR",
+  "return_type_source": "fnindex (PDF에 PR/TR 라벨 미인쇄)",
+  "fnindex": { "type_segment": "I", "url": "https://www.fnindex.co.kr/overview/detail/I/FI00.WLT.MSE" },
+  "base": { "date": "2015-04-13", "value": 1000 },
+  "provenance": { "pdf": "verification/methodology_pdfs/semiconductor_top10_v1.1.pdf", "sha256": "0d5a6a6229c0a0e0fda242c50cb17038374243187da674e6c6b000a819da4aff", "extracted_text": "verification/extracted_text/semiconductor_top10_v1.1.txt" },
+  "universe": {
+    "market": ["KOSPI", "KOSDAQ"],
+    "security_type": "common",
+    "pool": "MKF500 구성종목 (10종목 미달 시 MKF2000 반도체로 확장)",
+    "sector": { "classification": "FICS_midcategory", "names": ["반도체"] },
+    "filters": { "min_float_ratio": 0.10 },
+    "exclude": ["관리종목", "투자주의환기", "상장폐지확정", "선박투자회사", "인프라투자회사", "해외주", "REITs", "ETF", "ETN", "SPAC"]
+  },
+  "selection": {
+    "count": 10, "min": 10, "max": 10,
+    "method": "avg_simple_marketcap_1m_top",
+    "metric": "최근 1개월 평균 단순시가총액 상위 10",
+    "reproducible": true
+  },
+  "weighting": {
+    "method": "topN_fixed_plus_floatmcap_residual",
+    "top_n": 2, "top_n_weight_each": 0.25, "top_n_basis": "dynamic_avg_simple_mktcap",
+    "remaining_method": "float_marketcap_proportional", "remaining_residual": 0.50,
+    "notes": "상위2 각 25% 고정(합 50%) + 하위8 잔여 50% 유동시총 비례"
+  },
+  "ceilings": { "regular": null, "adhoc": null, "structural_note": "별도 실링 % 없음 — 상위2 25% 고정이 구조적 상한" },
+  "schedule": {
+    "selection": { "months": [3, 9], "day": "month_end" },
+    "regular_rebalance": { "months": [4, 10], "anchor": "option_expiry_next_week_first_bday", "weight_ref_date": "rebalance_minus_2_bday_close" },
+    "calendar_status": "OK",
+    "calendar_note": "선정 3·9월말 / 정기변경 4·10월 선물옵션 만기 익주 첫 영업일 / 비중확정 개편일 D-2 종가"
+  },
+  "adhoc_trigger": {
+    "threshold": 0.30,
+    "scope": "month_end_window",
+    "observation": { "window_business_days": 5, "anchor": "D-4..D", "consecutive": true },
+    "gates": [{ "id": "g1", "basis": "month_end_5bday_consecutive_close", "threshold": 0.30 }],
+    "committee_discretion": false,
+    "adhoc_ceiling": null,
+    "adhoc_reweight": "정기와 동일 (상위2 25% + 하위8 잔여 50% 유동시총)",
+    "weight_ref_date": "month_end_close",
+    "apply_offset_business_days": 3, "apply_offset_anchor": "T+3",
+    "constituent_change": false,
+    "notes": "월말 T-4~T 5영업일 연속 30% 초과 → 월말 종가 재계산, T+3, 구성종목 변경 없음"
+  },
+  "trigger_weight_basis": "index_weight",
+  "reproducibility": { "selection_reproducible": true, "reason": "단순시총 기반 — 재현 가능" },
+  "confirmation_required": [
+    { "id": "CR-2", "field": "return_type", "note": "PR/TR 시리즈 운용사 상품설명서 최종 핀고정 권장 (PDF 미명시, fnindex상 PR)" }
+  ]
+}

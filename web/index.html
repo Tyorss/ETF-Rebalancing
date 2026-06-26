@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반도체 ETF 리밸런싱·수시트리거 모니터</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>반도체 ETF 리밸런싱 · 수시트리거 모니터</h1>
+    <span class="meta" id="meta"></span>
+  </header>
+
+  <div class="legend">
+    <span class="li-25"><i></i>25% 공통 참고</span>
+    <span class="li-30"><i></i>30% 수시 트리거</span>
+    <span class="li-reg"><i></i>정기 실링/고정비중(지수별 상이)</span>
+    <span class="li-adhoc"><i></i>수시 후 실링</span>
+    <span style="color:var(--muted2)">· 막대=①KRX 바스켓 / 트리거 판정=②지수비중</span>
+  </div>
+
+  <details class="disclaimer" id="disc">
+    <summary>데이터 출처·주의 고지 (펼치기)</summary>
+    <div id="disc-body" style="margin-top:8px"></div>
+  </details>
+
+  <section class="strip" id="strip" aria-label="6종 비교 스트립"></section>
+  <section class="grid" id="grid"></section>
+
+  <footer>
+    실데이터 미수신 항목은 가짜값 없이 “데이터 미수신 / 판정 불가”로 표시됩니다.
+    트리거 30%는 지수비중②/③ 기준이며 ETF 바스켓①로 판정하지 않습니다.
+    <span id="ver"></span>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
