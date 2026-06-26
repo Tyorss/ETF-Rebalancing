@@ -25,6 +25,21 @@ DISCLAIMER = ("ETF 구성비중은 한국거래소 KRX PDF(납입자산구성내
               "ETF 바스켓 비중으로 판정하지 않습니다.")
 
 
+WREF_KO = {"D_close": "만기일 D 종가", "D_minus_1_close": "만기 직전일 D-1 종가",
+           "D_plus_2_close": "D+2 종가", "rebalance_minus_2_bday_close": "개편일 D-2 종가"}
+
+
+def _eff_label(s):
+    off = s.get("offset_business_days")
+    if s.get("anchor") == "option_expiry_next_week_first_bday":
+        return "만기 익주 첫 영업일"
+    if isinstance(off, list):
+        return "만기 D+" + "·".join(map(str, off))
+    if off is not None:
+        return f"만기 D+{off}"
+    return "만기일"
+
+
 def _now():
     return datetime.now(KST).isoformat(timespec="seconds")
 
@@ -107,6 +122,7 @@ def build(conn) -> dict:
         basket = _basket(conn, e["etf_code"], as_of, cal, today, thr["krx_basket"]) if as_of else None
         w2 = _index_weight(conn, idx, "current", cal, today, thr["bloomberg_index"])
         w3 = _index_weight(conn, idx, "target", cal, today, thr["bloomberg_index"])
+        w3["basis"] = "유동시총 기준 (시총×유통물량%)"
         obs = _observation_from_history(conn, idx, rule, cal, today, thr["bloomberg_index"])
         trig = te.evaluate(rule, obs)
         t = rule["adhoc_trigger"]
@@ -140,9 +156,10 @@ def build(conn) -> dict:
                 "status": rule["schedule"].get("calendar_status"),
                 "selection": {"label": "선정 " + "·".join(map(str, rule["schedule"]["selection"]["months"])) + "월말",
                               "next_date": nxt_sel.isoformat() if nxt_sel else None},
-                "weight_fix": {"label": rule["schedule"]["regular_rebalance"].get("weight_ref_date"),
+                "weight_fix": {"label": WREF_KO.get(rule["schedule"]["regular_rebalance"].get("weight_ref_date"),
+                                                    rule["schedule"]["regular_rebalance"].get("weight_ref_date")),
                                "next_date": (nxt_reb or {}).get("weight_fix_date")},
-                "effective": {"label": rule["schedule"]["regular_rebalance"].get("anchor"),
+                "effective": {"label": _eff_label(rule["schedule"]["regular_rebalance"]),
                               "next_date": (nxt_reb or {}).get("apply_date")},
                 "note": rule["schedule"].get("calendar_note")},
             "trigger": trig,

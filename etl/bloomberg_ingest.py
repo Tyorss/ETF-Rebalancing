@@ -119,14 +119,18 @@ def ingest(conn, csv_path: Path) -> list[dict]:
                  "Bloomberg", str(r.get("source_field_mnemonic", "")).strip()))
         res = reconstruct_index(index_id, rows)
         if res["weights"]:
+            # ③ target = 최신 유동시총에 지수규칙(고정·실링) 적용 = '예상 목표비중'(차기 리밸).
+            # ② current(트리거용)는 여기서 만들지 않는다 — 현재 지수비중은 직전 리밸 비중을
+            #   종가로 드리프트(실링 미적용)해야 하므로 별도 경로. 실링 재구성을 ②로 쓰면
+            #   30% 드리프트가 실링에 가려져 트리거가 왜곡된다(하드제약 위반).
             for code, w in res["weights"].items():
                 conn.execute(
                     """INSERT OR REPLACE INTO index_constituent_snapshot
                        (index_id, as_of_date, constituent_code, weight_type, weight, quality,
                         price_reference_date, source)
                        VALUES (?,?,?,?,?,?,?,?)""",
-                    (index_id, as_of, code, "current", w, res["quality"], as_of, "reconstruct"))
-        summaries.append({"index_id": index_id, "as_of": as_of, "quality": res["quality"],
-                          "max": (res["max_code"], res["max_weight_pct"])})
+                    (index_id, as_of, code, "target", w, res["quality"], as_of, "reconstruct_floatmcap"))
+        summaries.append({"index_id": index_id, "as_of": as_of, "weight_type": "target",
+                          "quality": res["quality"], "max": (res["max_code"], res["max_weight_pct"])})
     conn.commit()
     return summaries

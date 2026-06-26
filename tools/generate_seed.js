@@ -92,6 +92,18 @@ function priceMultipleTo30(wPct) {
   return r4((T * (1 - w)) / (w * (1 - T)));
 }
 
+const WREF_KO = {
+  D_close: "만기일 D 종가", D_minus_1_close: "만기 직전일 D-1 종가",
+  D_plus_2_close: "D+2 종가", rebalance_minus_2_bday_close: "개편일 D-2 종가",
+};
+function effectiveLabel(s) {
+  const off = s.offset_business_days;
+  if (s.anchor === "option_expiry_next_week_first_bday") return "만기 익주 첫 영업일";
+  if (Array.isArray(off)) return "만기 D+" + off.join("·");
+  if (off != null) return "만기 D+" + off;
+  return "만기일";
+}
+
 function parseCsv(file) {
   const txt = fs.readFileSync(file, "utf8").replace(/^﻿/, "");
   const lines = txt.split(/\r?\n/).filter((l) => l.trim().length);
@@ -200,7 +212,11 @@ function main() {
       methodology_version: e.methodology_version, mapping_status: e.mapping_status,
       dates: { retrieved_at: nowISO, krx_as_of_date: asOf, price_reference_date: null,
                effective_date: reb ? reb.apply_date : null },
-      weights: { etf_weight_krx: basket, index_weight_current: { ...missingW }, index_target_weight: { ...missingW } },
+      weights: {
+        etf_weight_krx: basket,
+        index_weight_current: { ...missingW },
+        index_target_weight: { ...missingW, basis: "유동시총 기준 (시총×유통물량%)" },
+      },
       methodology: {
         count: { target: rule.selection.count, min: rule.selection.min, max: rule.selection.max },
         weighting_summary: (rule.weighting && rule.weighting.notes) || "",
@@ -211,8 +227,8 @@ function main() {
       calendar: {
         status: rule.schedule.calendar_status,
         selection: { label: "선정 " + rule.schedule.selection.months.join("·") + "월말", next_date: sel },
-        weight_fix: { label: rule.schedule.regular_rebalance.weight_ref_date, next_date: reb ? reb.weight_fix_date : null },
-        effective: { label: rule.schedule.regular_rebalance.anchor + " D+" + (Array.isArray(rule.schedule.regular_rebalance.offset_business_days) ? rule.schedule.regular_rebalance.offset_business_days.join("·") : rule.schedule.regular_rebalance.offset_business_days ?? "?"), next_date: reb ? reb.apply_date : null },
+        weight_fix: { label: WREF_KO[rule.schedule.regular_rebalance.weight_ref_date] || rule.schedule.regular_rebalance.weight_ref_date, next_date: reb ? reb.weight_fix_date : null },
+        effective: { label: effectiveLabel(rule.schedule.regular_rebalance), next_date: reb ? reb.apply_date : null },
         note: rule.schedule.calendar_note,
       },
       trigger,

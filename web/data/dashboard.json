@@ -132,7 +132,8 @@
           "constituents": null,
           "max_constituent": null,
           "max_weight": null,
-          "freshness": "MISSING"
+          "freshness": "MISSING",
+          "basis": "유동시총 기준 (시총×유통물량%)"
         }
       },
       "methodology": {
@@ -160,11 +161,11 @@
           "next_date": "2026-09-30"
         },
         "weight_fix": {
-          "label": "rebalance_minus_2_bday_close",
+          "label": "개편일 D-2 종가",
           "next_date": "2026-10-07"
         },
         "effective": {
-          "label": "option_expiry_next_week_first_bday D+?",
+          "label": "만기 익주 첫 영업일",
           "next_date": "2026-10-12"
         },
         "note": "선정 3·9월말 / 정기변경 4·10월 선물옵션 만기 익주 첫 영업일 / 비중확정 개편일 D-2 종가"
@@ -334,7 +335,8 @@
           "constituents": null,
           "max_constituent": null,
           "max_weight": null,
-          "freshness": "MISSING"
+          "freshness": "MISSING",
+          "basis": "유동시총 기준 (시총×유통물량%)"
         }
       },
       "methodology": {
@@ -362,11 +364,11 @@
           "next_date": "2026-06-30"
         },
         "weight_fix": {
-          "label": "D_minus_1_close",
+          "label": "만기 직전일 D-1 종가",
           "next_date": "2026-07-08"
         },
         "effective": {
-          "label": "option_expiry D+2",
+          "label": "만기 D+2",
           "next_date": "2026-07-13"
         },
         "note": "선정 3·6·9·12월말 / 정기변경 1·4·7·10월 옵션만기 D+2 / 비중확정 D-1 종가 (3월선정→4월반영)"
@@ -616,7 +618,8 @@
           "constituents": null,
           "max_constituent": null,
           "max_weight": null,
-          "freshness": "MISSING"
+          "freshness": "MISSING",
+          "basis": "유동시총 기준 (시총×유통물량%)"
         }
       },
       "methodology": {
@@ -644,11 +647,11 @@
           "next_date": "2026-11-30"
         },
         "weight_fix": {
-          "label": "D_plus_2_close",
+          "label": "D+2 종가",
           "next_date": "2026-12-14"
         },
         "effective": {
-          "label": "option_expiry D+4·5",
+          "label": "만기 D+4·5",
           "next_date": "2026-12-16"
         },
         "note": "선정 5·11월말 / 정기변경 6·12월 선물옵션 만기 D+4·D+5 / 정기 비중확정 D+2 종가"
@@ -871,7 +874,8 @@
           "constituents": null,
           "max_constituent": null,
           "max_weight": null,
-          "freshness": "MISSING"
+          "freshness": "MISSING",
+          "basis": "유동시총 기준 (시총×유통물량%)"
         }
       },
       "methodology": {
@@ -899,11 +903,11 @@
           "next_date": "2026-11-30"
         },
         "weight_fix": {
-          "label": "D_close",
+          "label": "만기일 D 종가",
           "next_date": "2026-12-10"
         },
         "effective": {
-          "label": "option_expiry D+2",
+          "label": "만기 D+2",
           "next_date": "2026-12-14"
         },
         "note": "선정 5·11월말 / 정기변경 6·12월 만기 D+2 / 비중확정 D 종가"
@@ -1153,7 +1157,8 @@
           "constituents": null,
           "max_constituent": null,
           "max_weight": null,
-          "freshness": "MISSING"
+          "freshness": "MISSING",
+          "basis": "유동시총 기준 (시총×유통물량%)"
         }
       },
       "methodology": {
@@ -1181,11 +1186,11 @@
           "next_date": "2026-06-30"
         },
         "weight_fix": {
-          "label": "D_close",
+          "label": "만기일 D 종가",
           "next_date": "2026-09-10"
         },
         "effective": {
-          "label": "option_expiry D+2",
+          "label": "만기 D+2",
           "next_date": "2026-09-14"
         },
         "note": "선정(분기말 마지막 영업일)과 적용(만기 D+2)이 동일 분기로 기재되나 만기일<월말이라 동일월 매칭 불가 → '직전 분기말 선정→당 분기 만기 적용' 매칭을 운용사/FnGuide에 1회 확인 (CR-3)"
@@ -1435,7 +1440,8 @@
           "constituents": null,
           "max_constituent": null,
           "max_weight": null,
-          "freshness": "MISSING"
+          "freshness": "MISSING",
+          "basis": "유동시총 기준 (시총×유통물량%)"
         }
       },
       "methodology": {
@@ -1463,11 +1469,11 @@
           "next_date": "2026-11-30"
         },
         "weight_fix": {
-          "label": "D_minus_1_close",
+          "label": "만기 직전일 D-1 종가",
           "next_date": "2026-12-09"
         },
         "effective": {
-          "label": "option_expiry D+2",
+          "label": "만기 D+2",
           "next_date": "2026-12-14"
         },
         "note": "선정 5·11월말 / 정기변경 6·12월 선물옵션 만기 D+2 / 정기 비중확정 D-1 종가"
