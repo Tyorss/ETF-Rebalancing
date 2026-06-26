@@ -1,5 +1,6 @@
 "use strict";
 const AXIS_MAX = 40;
+const HBM_INDEX_ID = "FI00.WLT.HBM";
 
 const STATUS = {
   FIRED: { ko: "트리거 발생", cls: "s-fired" },
@@ -87,7 +88,6 @@ function renderMonthCard(m) {
 function showDetail(host, e, m) {
   host.innerHTML = "";
   const cons = [...m.composition].sort((a, b) => b.weight - a.weight).slice(0, 24);
-  const ceilReg = e.rule.adhoc_ceiling; // 시각 참고선(수시 실링)
   const refs = `<div class="refbox" style="left:104px;right:48px">
       <div class="ref r25" style="left:${25 / AXIS_MAX * 100}%"></div>
       <div class="ref r30" style="left:${30 / AXIS_MAX * 100}%"></div>
@@ -104,6 +104,107 @@ function showDetail(host, e, m) {
     <div class="bars" style="position:relative">${bars}${refs}</div>
     <div class="axis" style="padding-left:104px"><span>0%</span><span>25</span><span>30</span><span>${AXIS_MAX}%+</span></div>
   </div>`));
+  if (e.index_id === HBM_INDEX_ID) {
+    host.appendChild(renderHbmTop3Tool(m));
+  }
+}
+
+function renderHbmTop3Tool(m) {
+  const source = [...m.composition].sort((a, b) => b.weight - a.weight);
+  const initialTop3 = source.slice(0, 3).map((c) => c.name);
+  const selected = new Set(initialTop3);
+  const box = el(`
+    <div class="hbm-tool">
+      <div class="hbm-head">
+        <div>
+          <b>ACE TOP3+ 정기개편 목표비중 시나리오</b>
+          <small>Bloomberg Export의 subindustry_fics가 비어 있어 공식 TOP3 후보군 검증 전입니다.</small>
+        </div>
+        <div class="hbm-actions">
+          <button type="button" class="mini reset">월말 상위3</button>
+          <button type="button" class="mini clear">비우기</button>
+        </div>
+      </div>
+      <div class="hbm-note">아래에서 TOP3 세 종목을 선택하면 정기개편 목표비중 기준으로 선택 종목은 각 25%, 나머지는 잔여 25% 균등배분으로 계산합니다. 일별 현재비중은 이후 유동주식수·IIF·가격 변동으로 drift됩니다.</div>
+      <div class="hbm-grid">
+        <div class="hbm-picker"></div>
+        <div class="hbm-result"></div>
+      </div>
+    </div>`);
+  const picker = box.querySelector(".hbm-picker");
+  const result = box.querySelector(".hbm-result");
+
+  function sync() {
+    picker.innerHTML = source.map((c, i) => {
+      const checked = selected.has(c.name) ? "checked" : "";
+      return `<label class="top3-choice ${checked ? "on" : ""}">
+        <input type="checkbox" data-name="${esc(c.name)}" ${checked}>
+        <span class="rank">${i + 1}</span>
+        <span class="nm">${esc(c.name)}</span>
+        <span class="wt">${pct(c.weight)}</span>
+      </label>`;
+    }).join("");
+
+    const count = selected.size;
+    if (count !== 3 || source.length <= 3) {
+      result.innerHTML = `<div class="hbm-empty"><b>${count}/3 선택</b><span>TOP3 세 종목을 정확히 선택하면 목표비중 시나리오가 표시됩니다.</span></div>`;
+      return;
+    }
+
+    const restCount = source.length - 3;
+    const restWeight = 25 / restCount;
+    const projected = source.map((c) => ({
+      name: c.name,
+      current: c.weight,
+      weight: selected.has(c.name) ? 25 : restWeight,
+      top3: selected.has(c.name),
+    })).sort((a, b) => b.weight - a.weight || b.current - a.current);
+    const refs = `<div class="refbox" style="left:104px;right:48px">
+        <div class="ref r25" style="left:${25 / AXIS_MAX * 100}%"></div>
+        <div class="ref r30" style="left:${30 / AXIS_MAX * 100}%"></div>
+      </div>`;
+    const rows = projected.map((c) => {
+      const w = Math.max(0, Math.min(c.weight, AXIS_MAX));
+      return `<div class="bar-row">
+        <span class="lab">${esc(c.name)}</span>
+        <span class="bar-track"><span class="bar-fill ${c.top3 ? "tgt" : ""}" style="width:${w / AXIS_MAX * 100}%"></span></span>
+        <span class="val">${c.weight.toFixed(2)}%</span>
+      </div>`;
+    }).join("");
+    result.innerHTML = `<div class="hbm-summary">선택 TOP3 각 25.00% · 나머지 ${restCount}종목 각 ${restWeight.toFixed(2)}%</div>
+      <div class="bars hbm-bars">${rows}${refs}</div>
+      <div class="axis" style="padding-left:104px"><span>0%</span><span>25</span><span>30</span><span>${AXIS_MAX}%+</span></div>`;
+  }
+
+  picker.addEventListener("change", (ev) => {
+    const input = ev.target.closest("input[type='checkbox']");
+    if (!input) return;
+    const name = input.dataset.name;
+    if (input.checked) {
+      if (selected.size >= 3) {
+        input.checked = false;
+        box.classList.remove("shake");
+        void box.offsetWidth;
+        box.classList.add("shake");
+        return;
+      }
+      selected.add(name);
+    } else {
+      selected.delete(name);
+    }
+    sync();
+  });
+  box.querySelector(".reset").onclick = () => {
+    selected.clear();
+    initialTop3.forEach((name) => selected.add(name));
+    sync();
+  };
+  box.querySelector(".clear").onclick = () => {
+    selected.clear();
+    sync();
+  };
+  sync();
+  return box;
 }
 
 function lineChart(series) {
