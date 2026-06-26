@@ -49,12 +49,15 @@ verification/                 # Phase 0 검증(PDF·추출텍스트·해시·fin
 ```
 
 ## 빠른 시작
-### 대시보드만 보기 (Python 불필요)
+### 대시보드 보기 (Python 불필요, Node만)
 ```bash
-node tools/generate_seed.js      # 실 KRX 바스켓(2026-06-24)으로 web/data/dashboard.json 생성
+node tools/generate_backtest.js  # 1~6월 일별 ① 히스토리 → web/data/backtest.json (월별 백테스트 = 메인 화면)
+node tools/generate_seed.js      # (보조) 최신 스냅샷 → web/data/dashboard.json
 node tools/serve.js 8799         # http://localhost:8799
 ```
-시드는 ①(실데이터)만 채우고 ②/③은 "데이터 미수신", 트리거는 "판정 불가"로 정직하게 표시한다.
+메인 화면은 **1~6월 월별 백테스트**다: ETF별 ① 최대종목 비중 추세선(25/30% 기준선) + 월별 수시 트리거
+ON/OFF(발생/월중초과/근접/여유/정기변경월) + 30%까지 비중 여유·연속일/게이트 진행 + 월별 구성종목.
+트리거는 일별 ① 바스켓 '프록시'(공식 ②비중 아님)로 룰을 적용한 분석치다.
 
 ### 전체 ETL (Python 필요)
 ```bash
