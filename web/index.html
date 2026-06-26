@@ -3,34 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>반도체 ETF 리밸런싱·수시트리거 모니터</title>
+<title>반도체 ETF 리밸런싱 판정·예측 비중</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>반도체 ETF 수시리밸런싱 월별 백테스트 (1~6월)</h1>
+    <h1>반도체 ETF 리밸런싱 판정·예측 비중</h1>
     <span class="meta" id="meta"></span>
   </header>
 
   <div class="legend">
     <span class="li-25"><i></i>25% 참고선</span>
     <span class="li-30"><i></i>30% 수시 트리거 임계</span>
-    <span style="color:var(--muted2)">· 추세선/막대 = ① KRX 바스켓 '최대종목 비중'(프록시) · 공식 트리거는 지수비중②</span>
+    <span style="color:var(--muted2)">· 좌측 = 기준 구성종목 · 우측 = 정기/수시 발생 시 예측 목표비중 · 공식 확정 전 값은 현재 proxy 기준</span>
   </div>
 
   <details class="disclaimer" id="disc">
-    <summary>데이터 출처·주의 고지 (펼치기)</summary>
+    <summary>데이터 출처·주의 고지</summary>
     <div id="disc-body" style="margin-top:8px"></div>
   </details>
 
-  <section class="strip" id="strip" aria-label="6종 비교 스트립"></section>
+  <section class="strip" id="strip" aria-label="상태 범례"></section>
   <section class="rows" id="rows"></section>
 
   <footer>
-    월별 백테스트는 일별 ① KRX 바스켓 최대종목 비중을 프록시로 룰을 적용한 분석치입니다(공식 트리거 판정 아님).
-    '월중 30% 초과'는 드리프트가 30%를 넘었으나 공식 평가창(월말/연속일/게이트) 조건은 별개임을 뜻합니다.
-    월 카드를 클릭하면 그 달 구성종목 비중이 표시됩니다.
+    월 카드를 클릭하면 해당 월의 리밸런싱 여부와 구성종목 기준 비중, 정기/수시 발생 시 예측 목표비중을 함께 표시합니다.
+    과거 백테스트에서 수시 조건 미충족 및 정기월이 아닌 경우는 리밸런싱 없음으로 표시합니다.
     <span id="ver"></span>
   </footer>
 </div>
